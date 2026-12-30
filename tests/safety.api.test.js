@@ -56,4 +56,19 @@ describe('Booking API safety', () => {
     });
     assert.equal(moved.status, 409);
   });
+
+  it('does not expose DELETE /api/bookings/:id and never deletes rows', async () => {
+    const before = (await server.api('/api/bookings')).body;
+    const haBooking = before.find((booking) => booking.owner === 'Hà');
+    assert.ok(haBooking);
+
+    const resExisting = await server.api(`/api/bookings/${haBooking.id}`, {method: 'DELETE'});
+    assert.equal(resExisting.status, 404);
+
+    const resMissing = await server.api('/api/bookings/999999', {method: 'DELETE'});
+    assert.equal(resMissing.status, 404);
+
+    const after = (await server.api('/api/bookings')).body;
+    assert.equal(after.some((booking) => booking.id === haBooking.id), true);
+  });
 });

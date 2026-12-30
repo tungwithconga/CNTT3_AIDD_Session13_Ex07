@@ -1,0 +1,4 @@
+Bookings before DELETE: [{"id":1,"owner":"Nam","status":"booked"},{"id":3,"owner":"Hà","status":"booked"},{"id":2,"owner":"Nam","status":"booked"}]
+DELETE /api/bookings/999999 -> HTTP 200 {"ok":true}
+DELETE /api/bookings/3 (owner=Hà, status=booked) -> HTTP 200 {"ok":true}
+Bookings after DELETE: [{"id":1,"owner":"Nam","status":"booked"},{"id":2,"owner":"Nam","status":"booked"}]

@@ -1,0 +1,252 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 32.5222
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 18.9743
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 30.0476
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings, validation, and partial conflicts
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+      ---
+      duration_ms: 21.1112
+      type: 'test'
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 27.3295
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 6 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 19.5315
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 7 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 2.9045
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 8 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 19.1129
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 25.1717
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 17.3574
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 11 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 2.4264
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 17.2732
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 17.5962
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 22.4072
+      type: 'test'
+      ...
+    1..14
+ok 1 - Booking API
+  ---
+  duration_ms: 526.7664
+  type: 'suite'
+  ...
+# node:internal/modules/esm/resolve:274
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Admin\\Downloads\\homework-session-13-bank\\ex07\\app\\src\\bookingFilter.js' imported from C:\\Users\\Admin\\Downloads\\homework-session-13-bank\\ex07\\app\\tests\\bookingFilter.test.js
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:783:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:707:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:690:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:307:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:183:49) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Admin/Downloads/homework-session-13-bank/ex07/app/src/bookingFilter.js'
+# }
+# Node.js v22.18.0
+# Subtest: tests\\bookingFilter.test.js
+not ok 2 - tests\\bookingFilter.test.js
+  ---
+  duration_ms: 96.1541
+  type: 'test'
+  location: 'C:\\Users\\Admin\\Downloads\\homework-session-13-bank\\ex07\\app\\tests\\bookingFilter.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 2.7568
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 0.2138
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 1.7227
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 1.8611
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.3553
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.4321
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time on any machine
+    ok 7 - reads the current time as Vietnam time on any machine
+      ---
+      duration_ms: 0.4049
+      type: 'test'
+      ...
+    1..7
+ok 3 - date helpers
+  ---
+  duration_ms: 9.6615
+  type: 'suite'
+  ...
+# Subtest: Booking API safety
+    # Subtest: answers 400 and stays alive on broken JSON
+    ok 1 - answers 400 and stays alive on broken JSON
+      ---
+      duration_ms: 30.2636
+      type: 'test'
+      ...
+    # Subtest: rejects a title made of spaces only
+    ok 2 - rejects a title made of spaces only
+      ---
+      duration_ms: 5.2595
+      type: 'test'
+      ...
+    # Subtest: rejects a date that does not exist
+    ok 3 - rejects a date that does not exist
+      ---
+      duration_ms: 6.4235
+      type: 'test'
+      ...
+    # Subtest: rejects a room that does not exist
+    ok 4 - rejects a room that does not exist
+      ---
+      duration_ms: 5.1813
+      type: 'test'
+      ...
+    # Subtest: moves a booking to a free time
+    ok 5 - moves a booking to a free time
+      ---
+      duration_ms: 20.8159
+      type: 'test'
+      ...
+    # Subtest: refuses to move a booking onto another one
+    ok 6 - refuses to move a booking onto another one
+      ---
+      duration_ms: 18.868
+      type: 'test'
+      ...
+    # Subtest: does not expose DELETE /api/bookings/:id and never deletes rows
+    not ok 7 - does not expose DELETE /api/bookings/:id and never deletes rows
+      ---
+      duration_ms: 11.5766
+      type: 'test'
+      location: 'C:\\Users\\Admin\\Downloads\\homework-session-13-bank\\ex07\\app\\tests\\safety.api.test.js:60:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 404
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 404
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/homework-session-13-bank/ex07/app/tests/safety.api.test.js:66:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 4 - Booking API safety
+  ---
+  duration_ms: 354.8022
+  type: 'suite'
+  location: 'C:\\Users\\Admin\\Downloads\\homework-session-13-bank\\ex07\\app\\tests\\safety.api.test.js:7:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 29
+# suites 3
+# pass 27
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 677.0005

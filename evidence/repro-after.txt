@@ -1,0 +1,4 @@
+Bookings before DELETE: [{"id":1,"owner":"Nam","status":"booked"},{"id":3,"owner":"Hà","status":"booked"},{"id":2,"owner":"Nam","status":"booked"}]
+DELETE /api/bookings/999999 -> HTTP 404 {"error":"Không tìm thấy"}
+DELETE /api/bookings/3 (owner=Hà, status=booked) -> HTTP 404 {"error":"Không tìm thấy"}
+Bookings after DELETE: [{"id":1,"owner":"Nam","status":"booked"},{"id":3,"owner":"Hà","status":"booked"},{"id":2,"owner":"Nam","status":"booked"}]

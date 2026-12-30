@@ -196,12 +196,6 @@ createServer(async (request, response) => {
     });
   }
 
-  const deleteMatch = url.pathname.match(/^\/api\/bookings\/(\d+)$/);
-  if (request.method === 'DELETE' && deleteMatch) {
-    db.prepare('DELETE FROM bookings WHERE id = ?').run(Number(deleteMatch[1]));
-    return send(response, 200, {ok: true});
-  }
-
   const cancelMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/cancel$/);
   if ((request.method === 'PATCH' || request.method === 'POST') && cancelMatch) {
     const bookingId = Number(cancelMatch[1]);
